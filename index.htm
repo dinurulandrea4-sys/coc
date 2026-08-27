@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="id">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260827-05-ff67167","C":{"Abril Fatface":"YACgEZbkUVE,0","Alfa Slab One":"YACgEYS9sJU,0","Anton":"YACgEcYqQ-A,0","Archivo":"YAHO2-t-jNE,0","Arial":"YAGyDvJ_4Ts,0","Bebas Neue":"YACgESME5ew,0","Bricolage Grotesque":"YAFyMcdwzpc,0","Canva Sans":"YAFLd8sKbwc,2","Caveat":"YALBs2ploWQ,0","Comic Sans MS":"YAHO2VMiyZo,0","Cormorant Garamond":"YAFdJhX-538,0","Courier New":"YAGzXiGs0_8,0","DM Sans":"YAD1aU3sLnI,0","DM Serif Display":"YAD1aYG82rc,0","Forum":"YACgEcnnqB4,0","Fraunces":"YAEul-FRQw4,0","Georgia":"YAGzXkO0pEM,0","Helvetica Neue":"YAFcf6CtJfI,0","Impact":"YAFcfnjI7Vk,0","Inter":"YAFdJvSyp_k,3","Iowan Old Style":"YAGNIFa8j9o,0","Jacques Francois":"YAHO2a5g66Q,0","JetBrains Mono":"YAFdJksXcAk,0","Libre Baskerville":"YACgEUFdPdA,0","Manrope":"YAHO2b2feC4,0","Merriweather":"YACgEXvHxxs,0","Montserrat":"YADLjI9qxTA,0","Nunito":"YACgEX8C5Gg,0","Oleo Script":"YACgEQQ14jI,0","Phantom Sans":"YAHO2E8Pb88,0","Playfair Display":"YACgEYmuCJE,0","Poppins":"YAFdJjbTu24,1","Press Start 2P":"YAFyGr-8pmQ,0","Quicksand":"YADWjpfPmdk,0","Raleway":"YACgEVg3xZg,0","Segoe UI":"YAHNdRD1Klw,0","Source Sans 3":"YAG4lO1Mj10,0","Spectral":"YAHO2rVUHIM,0","Times New Roman":"YAGzXW3gftg,0","Times":"YAGzXW3gftg,0","Ubuntu":"YACgERDU--Q,0","Work Sans":"YAGXhLOKv44,0","Yellowtail":"YACgEYG4kG4,0","ui-monospace":"YADlN8CFZ8Q,0","ui-sans-serif":"YACkoN-xg4g,0"}}');</script><script src="/_sdk/50d846425a1e5082.telemetry_sdk.js" integrity="sha512-Otbex+ztlVbcEGql0rXGd/3E3ee/hqAntg6DeuUEMG6pIPbXGOSvZbFZVzknAXi1tH/itQ+ijEhOTr2aWj6CXg=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chemistry of Champion — History Edition</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#071c3a;--ink:#10213f;--blue:#b8ecff;--cyan:#32c8ff;
+      --gold:#ffd34e;--paper:#edf8ff;--red:#ef4444;--green:#22c55e;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);overflow-x:hidden}
+    .arena-bg{min-height:calc(100 * min(var(--vh, 1vh), 1vh));background:
+      radial-gradient(circle at 8% 10%,rgba(50,200,255,.32),transparent 28%),
+      radial-gradient(circle at 94% 86%,rgba(255,211,78,.22),transparent 25%),
+      linear-gradient(135deg,#edfaff 0%,#d9f4ff 48%,#f5fbff 100%)}
+    .grid-pattern{background-image:linear-gradient(rgba(7,28,58,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(7,28,58,.045) 1px,transparent 1px);background-size:26px 26px}
+    .title-font{font-family:"Space Mono",monospace}
+    .question-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.55rem}
+    .q-card{min-height:76px;border:2px solid rgba(7,28,58,.12);border-radius:14px;background:#b8ecff;box-shadow:0 5px 0 rgba(7,28,58,.13);transition:transform .18s,box-shadow .18s,filter .18s;position:relative;overflow:hidden}
+    .q-card:not(:disabled):hover{transform:translateY(-4px) scale(1.035);box-shadow:0 10px 0 rgba(7,28,58,.16),0 0 22px rgba(50,200,255,.8);filter:brightness(1.04)}
+    .q-card:disabled{cursor:not-allowed;opacity:.92}
+    .q-number{font-family:"Space Mono",monospace;font-size:1.05rem;font-weight:700;line-height:1}
+    .q-points{font-size:.62rem;font-weight:800;text-transform:uppercase;margin-top:.34rem}
+    .q-done{font-size:.52rem;font-weight:800;position:absolute;bottom:5px;left:0;right:0}
+    .leader-row{transition:transform .35s ease,box-shadow .35s ease}
+    .leader-row.lead{transform:translateX(-5px);box-shadow:0 8px 20px rgba(7,28,58,.1)}
+    .modal-wrap{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(4,16,38,.7);backdrop-filter:blur(7px)}
+    .modal-card{width:min(680px,100%);max-height:90%;overflow:auto;background:#f9fdff;border-radius:24px;box-shadow:0 28px 70px rgba(0,0,0,.35);animation:pop .25s ease-out}
+    @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+    @keyframes pulseGlow{50%{box-shadow:0 0 0 8px rgba(50,200,255,.15),0 0 28px rgba(50,200,255,.75)}}
+    .start-glow{animation:pulseGlow 1.8s infinite}
+    .feedback-icon{font-size:5rem;line-height:1;animation:pop .35s ease-out}
+    .confetti{position:fixed;width:10px;height:16px;top:-20px;z-index:70;animation:fall 3s linear forwards}
+    @keyframes fall{to{transform:translate(var(--drift),calc(100 * min(var(--vh, 1vh), 1vh))) rotate(720deg);opacity:0}}
+    .tab-btn.active{background:#071c3a;color:#fff}
+    .bank-row:nth-child(even){background:#f4fbff}
+    @media(max-width:1024px){.question-grid{grid-template-columns:repeat(10,minmax(48px,1fr))}.q-card{min-height:67px}}
+    @media(max-width:640px){.question-grid{grid-template-columns:repeat(5,1fr);gap:.45rem}.q-card{min-height:71px}.q-number{font-size:.9rem}.q-points{font-size:.54rem}}
+  </style>
+  <script src="/_sdk/b3bf9e8ac58e6ad6.data_sdk.js" type="text/javascript" integrity="sha512-otc1u9NYq9Ms5Jt//7vmhrrqR5CLPr8Jdgs6741gqniClfLMcfmC+jK/cKuQdhLv6G0esJ/FzaMS9tv0T/vj/Q=="></script>
+  <script src="/_sdk/a6de989e8af05ea5.resizing_sdk.js" type="text/javascript" integrity="sha512-cceAQMIleYr/3eg7o5WzN46w0HpgI1sxi+5kDUb7CmTjHEpgBtINDxtOpnNeUtujjui8NG0OSDgUMl0/E2lT2A=="></script>
+ </head>
+ <body data-template-id="__page-root" class="arena-bg grid-pattern w-full">
+  <header data-template-id="game-header" class="canva-header border-b-4 border-[#071c3a] bg-[#071c3a] text-white">
+   <div class="w-full max-w-7xl mx-auto px-4 py-5">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+     <div>
+      <div class="flex items-center gap-3"><span class="grid h-11 w-11 place-items-center rounded-xl bg-[#32c8ff] text-[#071c3a]"><i data-lucide="flask-conical"></i></span>
+       <div>
+        <h1 data-template-id="game-title" class="canva-text title-font font-bold tracking-tight"></h1>
+        <p data-template-id="game-tagline" class="canva-text mt-1 text-sm font-semibold tracking-wide text-[#b8ecff]"></p>
+       </div>
+      </div>
+     </div>
+     <div class="flex flex-wrap items-center gap-2 text-sm"><span data-template-id="class-label" class="canva-tag rounded-full border border-[#b8ecff]/40 px-3 py-1.5 font-semibold"></span> <span data-template-id="teacher-label" class="canva-tag rounded-full border border-[#b8ecff]/40 px-3 py-1.5 font-semibold"></span> <span id="game-status" class="rounded-full bg-[#ffd34e] px-3 py-1.5 font-extrabold text-[#071c3a]">STANDBY</span> <span id="timer-box" class="hidden rounded-full bg-white/10 px-3 py-1.5 font-mono font-bold">01:00</span> <button id="sound-button" type="button" aria-label="Aktifkan atau matikan suara" class="rounded-full border border-white/30 p-2 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-[#ffd34e]"><i data-lucide="volume-2" class="h-4 w-4"></i></button> <button data-template-id="teacher-open-button" id="teacher-open" type="button" class="canva-button rounded-full bg-[#32c8ff] px-4 py-2 font-extrabold text-[#071c3a] transition hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#ffd34e]"></button>
+     </div>
+    </div>
+   </div>
+  </header>
+  <main class="w-full max-w-7xl mx-auto px-4 py-6">
+   <section class="mb-5 flex flex-col gap-4 rounded-3xl border border-white bg-white/75 p-5 shadow-lg shadow-blue-950/5 md:flex-row md:items-center md:justify-between">
+    <div>
+     <p data-template-id="arena-eyebrow" class="canva-text title-font text-xs font-bold tracking-[.18em] text-[#147bb5]"></p>
+     <h2 data-template-id="arena-title" class="canva-text mt-1 font-extrabold text-[#071c3a]"></h2>
+     <p data-template-id="arena-helper" class="canva-text mt-1 text-sm text-[#42627e]"></p>
+    </div>
+    <div class="flex items-center gap-4">
+     <div class="rounded-2xl bg-[#071c3a] px-5 py-3 text-center text-white">
+      <p class="text-xs font-bold text-[#b8ecff]">PROGRESS</p>
+      <p id="progress-text" class="title-font text-lg font-bold">0 / 100</p>
+     </div>
+     <div class="w-28">
+      <div class="h-3 overflow-hidden rounded-full bg-[#dcecf4]">
+       <div id="progress-bar" class="h-full w-0 rounded-full bg-[#32c8ff] transition-all duration-500"></div>
+      </div>
+      <p id="total-points" class="mt-1 text-center text-xs font-bold text-[#42627e]">0 poin</p>
+     </div>
+    </div>
+   </section>
+   <div class="grid gap-6 xl:grid-cols-[1fr_300px]">
+    <section aria-labelledby="questions-heading" class="min-w-0">
+     <div class="mb-3 flex items-center justify-between">
+      <h2 id="questions-heading" data-template-id="questions-title" class="canva-text title-font font-bold text-[#071c3a]"></h2><span data-template-id="questions-badge" class="canva-tag rounded-full bg-[#d8f5ff] px-3 py-1 text-xs font-extrabold text-[#147bb5]"></span>
+     </div>
+     <div id="question-grid" class="question-grid" aria-live="polite"></div>
+    </section>
+    <aside data-template-id="leaderboard-panel" class="canva-panel self-start rounded-3xl bg-white p-5 shadow-xl shadow-blue-950/10">
+     <div class="mb-4 flex items-center gap-2"><span class="grid h-9 w-9 place-items-center rounded-xl bg-[#ffd34e] text-[#071c3a]"><i data-lucide="trophy" class="h-5 w-5"></i></span>
+      <h2 data-template-id="leaderboard-title" class="canva-text title-font font-bold text-[#071c3a]"></h2>
+     </div>
+     <div id="leaderboard" class="space-y-2"></div>
+     <div class="mt-5 rounded-2xl bg-[#edf8ff] p-3">
+      <p data-template-id="leaderboard-note" class="canva-text text-center text-xs font-semibold text-[#42627e]"></p>
+     </div>
+    </aside>
+   </div>
+  </main>
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-[60] hidden -translate-x-1/2 rounded-full bg-[#071c3a] px-5 py-3 text-center text-sm font-extrabold text-white shadow-xl"></div>
+  <div id="question-modal" class="modal-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="question-heading">
+   <div class="modal-card p-6 md:p-8">
+    <div class="flex items-start justify-between gap-4">
+     <div>
+      <p id="modal-kicker" class="title-font text-xs font-bold tracking-[.18em] text-[#147bb5]">SOAL #01</p>
+      <h2 id="question-heading" class="mt-2 text-2xl font-extrabold text-[#071c3a]">Pertanyaan</h2>
+     </div><span id="modal-points" class="rounded-full bg-[#ffd34e] px-4 py-2 text-sm font-extrabold text-[#071c3a]">10 POIN</span>
+    </div>
+    <p id="modal-question" class="mt-7 text-lg font-semibold leading-relaxed text-[#193a58]"></p>
+    <form id="answer-form" class="mt-7"><label data-template-id="answer-label" for="answer-input" class="canva-text mb-2 block text-sm font-extrabold text-[#071c3a]"></label> <input id="answer-input" type="text" autocomplete="off" class="w-full rounded-2xl border-2 border-[#b8ecff] bg-[#f7fdff] px-4 py-4 text-lg font-semibold text-[#071c3a] outline-none transition focus:border-[#32c8ff] focus:ring-4 focus:ring-[#32c8ff]/20">
+     <p id="attempt-note" class="mt-2 min-h-5 text-sm font-semibold text-[#ef4444]"></p>
+     <div class="mt-5 flex gap-3"><button data-template-id="answer-submit-button" type="submit" class="canva-button flex-1 rounded-2xl bg-[#071c3a] px-5 py-4 font-extrabold text-white transition hover:bg-[#147bb5] focus:outline-none focus:ring-4 focus:ring-[#32c8ff]/40"></button> <button data-template-id="answer-close-button" id="question-close" type="button" class="canva-button rounded-2xl bg-[#dcecf4] px-5 py-4 font-extrabold text-[#071c3a] hover:bg-[#c6e4f0]"></button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <div id="result-modal" class="modal-wrap hidden" role="dialog" aria-modal="true">
+   <div class="modal-card p-8 text-center">
+    <div id="result-icon" class="feedback-icon">
+     ✅
+    </div>
+    <h2 id="result-title" class="mt-4 text-3xl font-extrabold text-[#071c3a]">JAWABAN BENAR!</h2>
+    <p id="result-message" class="mt-2 text-lg font-bold text-[#42627e]"></p>
+    <div id="team-picker" class="mt-7 hidden">
+     <p data-template-id="team-select-title" class="canva-text mb-4 font-extrabold text-[#071c3a]"></p>
+     <div id="team-buttons" class="grid grid-cols-2 gap-3 sm:grid-cols-3"></div>
+    </div><button data-template-id="result-close-button" id="result-close" type="button" class="canva-button mt-7 rounded-2xl bg-[#071c3a] px-7 py-3 font-extrabold text-white"></button>
+   </div>
+  </div>
+  <div id="teacher-login" class="modal-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="access-title">
+   <div class="modal-card max-w-md p-7">
+    <div class="grid h-12 w-12 place-items-center rounded-2xl bg-[#d8f5ff] text-[#071c3a]">
+     <i data-lucide="graduation-cap"></i>
+    </div>
+    <h2 id="access-title" data-template-id="teacher-access-title" class="canva-text mt-4 text-2xl font-extrabold text-[#071c3a]"></h2>
+    <form id="teacher-form" class="mt-5"><label data-template-id="teacher-password-label" for="teacher-password" class="canva-text mb-2 block text-sm font-bold"></label> <input id="teacher-password" type="password" class="w-full rounded-xl border-2 border-[#b8ecff] px-4 py-3 outline-none focus:border-[#32c8ff]" autocomplete="current-password">
+     <p id="teacher-error" class="mt-2 min-h-5 text-sm font-bold text-[#ef4444]"></p>
+     <div class="mt-4 flex gap-3"><button data-template-id="teacher-login-button" type="submit" class="canva-button flex-1 rounded-xl bg-[#071c3a] px-4 py-3 font-extrabold text-white"></button> <button data-template-id="teacher-cancel-button" id="teacher-cancel" type="button" class="canva-button rounded-xl bg-[#dcecf4] px-4 py-3 font-extrabold text-[#071c3a]"></button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <div id="teacher-panel" class="modal-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+   <div class="modal-card w-full max-w-6xl p-5 md:p-7">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+     <div>
+      <p class="title-font text-xs font-bold tracking-[.16em] text-[#147bb5]">GURU ONLY</p>
+      <h2 id="panel-title" data-template-id="teacher-panel-title" class="canva-text mt-1 text-2xl font-extrabold text-[#071c3a]"></h2>
+     </div><button data-template-id="teacher-panel-close-button" id="teacher-panel-close" type="button" class="canva-button rounded-xl bg-[#071c3a] px-4 py-2 font-bold text-white"></button>
+    </div>
+    <nav class="mt-6 flex flex-wrap gap-2 border-b border-[#dcecf4] pb-3" aria-label="Teacher panel tabs"><button class="tab-btn active rounded-xl px-4 py-2 text-sm font-extrabold" data-tab="dashboard" type="button">DASHBOARD</button> <button class="tab-btn rounded-xl px-4 py-2 text-sm font-extrabold" data-tab="bank" type="button">BANK SOAL</button> <button class="tab-btn rounded-xl px-4 py-2 text-sm font-extrabold" data-tab="control" type="button">GAME CONTROL</button> <button class="tab-btn rounded-xl px-4 py-2 text-sm font-extrabold" data-tab="stats" type="button">STATISTIK</button>
+    </nav>
+    <section id="tab-dashboard" class="tab-content mt-6">
+     <div id="dashboard-stats" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+     <h3 class="mt-7 text-lg font-extrabold text-[#071c3a]">RANKING KELOMPOK</h3>
+     <div id="teacher-ranking" class="mt-3 grid gap-2 md:grid-cols-2"></div>
+    </section>
+    <section id="tab-bank" class="tab-content mt-6 hidden">
+     <p data-template-id="bank-helper" class="canva-text mb-4 text-sm font-semibold text-[#42627e]"></p>
+     <div class="max-h-[55vh] overflow-auto rounded-2xl border border-[#dcecf4]">
+      <table class="w-full min-w-[800px] text-left text-sm">
+       <thead class="sticky top-0 bg-[#071c3a] text-white">
+        <tr>
+         <th class="p-3">No</th>
+         <th class="p-3">Soal</th>
+         <th class="p-3">Kunci &amp; Alternatif</th>
+         <th class="p-3">Poin</th>
+         <th class="p-3">Status</th>
+         <th class="p-3">Aksi</th>
+        </tr>
+       </thead>
+       <tbody id="bank-list"></tbody>
+      </table>
+     </div>
+    </section>
+    <section id="tab-control" class="tab-content mt-6 hidden">
+     <div class="grid gap-5 lg:grid-cols-2">
+      <div class="rounded-2xl bg-[#edf8ff] p-5">
+       <h3 class="text-lg font-extrabold text-[#071c3a]">KONTROL PERMAINAN</h3>
+       <p id="control-status" class="mt-1 font-bold text-[#42627e]">Status: STANDBY</p>
+       <div class="mt-5 grid grid-cols-2 gap-3"><button data-template-id="start-game-button" id="start-game" type="button" class="canva-button start-glow rounded-xl bg-[#22c55e] px-4 py-3 font-extrabold text-white"></button> <button data-template-id="pause-game-button" id="pause-game" type="button" class="canva-button rounded-xl bg-[#ffd34e] px-4 py-3 font-extrabold text-[#071c3a]"></button> <button data-template-id="resume-game-button" id="resume-game" type="button" class="canva-button rounded-xl bg-[#32c8ff] px-4 py-3 font-extrabold text-[#071c3a]"></button> <button data-template-id="end-game-button" id="end-game" type="button" class="canva-button rounded-xl bg-[#ef4444] px-4 py-3 font-extrabold text-white"></button>
+       </div>
+      </div>
+      <div class="rounded-2xl border border-[#dcecf4] p-5">
+       <h3 class="text-lg font-extrabold text-[#071c3a]">TIMER OPSIONAL</h3><label class="mt-4 flex cursor-pointer items-center justify-between gap-4 rounded-xl bg-[#edf8ff] p-3 font-bold"> Aktifkan timer 60 detik <input id="timer-toggle" type="checkbox" class="h-5 w-5 accent-[#147bb5]"> </label> <button data-template-id="export-results-button" id="export-results" type="button" class="canva-button mt-5 w-full rounded-xl bg-[#071c3a] px-4 py-3 font-extrabold text-white"></button>
+      </div>
+     </div>
+    </section>
+    <section id="tab-stats" class="tab-content mt-6 hidden">
+     <div id="statistics" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+   </div>
+  </div>
+  <div id="end-confirm" class="modal-wrap hidden" role="dialog" aria-modal="true">
+   <div class="modal-card max-w-md p-7 text-center">
+    <div class="text-4xl">
+     🛑
+    </div>
+    <h2 data-template-id="end-confirm-title" class="canva-text mt-3 text-2xl font-extrabold text-[#071c3a]"></h2>
+    <p data-template-id="end-confirm-message" class="canva-text mt-2 text-[#42627e]"></p>
+    <div class="mt-6 flex gap-3"><button data-template-id="end-cancel-button" id="end-cancel" type="button" class="canva-button flex-1 rounded-xl bg-[#dcecf4] px-4 py-3 font-extrabold text-[#071c3a]"></button> <button data-template-id="end-confirm-button" id="end-confirm-button" type="button" class="canva-button flex-1 rounded-xl bg-[#ef4444] px-4 py-3 font-extrabold text-white"></button>
+    </div>
+   </div>
+  </div>
+  <div id="game-over" class="modal-wrap hidden" role="dialog" aria-modal="true">
+   <div class="modal-card max-w-3xl p-7 text-center md:p-10">
+    <p class="title-font text-sm font-bold tracking-[.24em] text-[#ef4444]">KOMPETISI BERAKHIR</p>
+    <h2 data-template-id="game-over-title" class="canva-text mt-2 text-4xl font-extrabold text-[#071c3a]"></h2>
+    <div id="champion-card" class="mt-6 rounded-3xl bg-[#071c3a] p-7 text-white"></div>
+    <h3 data-template-id="final-leaderboard-title" class="canva-text mt-7 text-xl font-extrabold text-[#071c3a]"></h3>
+    <div id="final-leaderboard" class="mt-4 space-y-2 text-left"></div><button data-template-id="final-export-button" id="final-export" type="button" class="canva-button mt-7 rounded-xl bg-[#32c8ff] px-6 py-3 font-extrabold text-[#071c3a]"></button>
+   </div>
+  </div>
+  <script src="/_sdk/32b5df5c9e791b84.editing_sdk.js" integrity="sha512-GR6onBO6a4OXCEWjJr3J5SnC5JY67X7RCAiMRpOa2PonluOQlBKrbHUWMck4+e73st/dspPngOjAjH//UV4K2Q=="></script>
+  <script>
+    const groups = [
+      {id:"merah",name:"KELOMPOK MERAH",short:"MERAH",color:"#ef4444"},
+      {id:"kuning",name:"KELOMPOK KUNING",short:"KUNING",color:"#facc15"},
+      {id:"pink",name:"KELOMPOK PINK",short:"PINK",color:"#ec4899"},
+      {id:"hijau",name:"KELOMPOK HIJAU",short:"HIJAU",color:"#22c55e"},
+      {id:"ungu",name:"KELOMPOK UNGU",short:"UNGU",color:"#7c3aed"},
+      {id:"orange",name:"KELOMPOK ORANGE",short:"ORANGE",color:"#f97316"}
+    ].map(g=>({...g,score:0,solved:0}));
+
+    const rawQuestions = [
+["Pertempuran Surabaya terjadi pada tanggal berapa?","10 November 1945","10 november 1945;10-11-1945",50],["Tokoh yang dikenal sebagai Bung Tomo adalah?","Sutomo","bung tomo",25],["Pertempuran Lima Hari terjadi di kota?","Semarang","",25],["Pertempuran Ambarawa dipimpin oleh?","Sudirman","jenderal sudirman",50],["Palagan Ambarawa berakhir pada tanggal?","15 Desember 1945","15 desember 1945",50],
+["Bandung Lautan Api terjadi pada tahun?","1946","",20],["Tokoh pejuang Bandung Lautan Api yang gugur adalah?","Mohammad Toha","mohammad toha",50],["Peristiwa Merah Putih di Manado terjadi pada tahun?","1946","",25],["Pertempuran Medan Area terjadi di kota?","Medan","",20],["Sekutu pertama kali tiba di Indonesia setelah kemerdekaan melalui organisasi?","AFNEI","allied forces netherlands east indies",75],
+["Pemimpin AFNEI adalah?","Philip Christison","letnan jenderal philip christison",75],["NICA adalah singkatan dari?","Netherlands Indies Civil Administration","",100],["Agresi Militer Belanda I dimulai tanggal?","21 Juli 1947","21 juli 1947",100],["Nama sandi Agresi Militer Belanda I adalah?","Operatie Product","operasi produk",100],["Agresi Militer Belanda II terjadi pada tahun?","1948","",50],
+["Ibu kota RI yang diduduki Belanda dalam Agresi Militer II adalah?","Yogyakarta","jogja",50],["Panglima Besar TNI saat perang kemerdekaan adalah?","Sudirman","jenderal sudirman",50],["Perang gerilya dipimpin oleh?","Sudirman","jenderal sudirman",50],["Serangan Umum 1 Maret terjadi pada tahun?","1949","",50],["Serangan Umum 1 Maret berlangsung selama?","6 jam","enam jam",75],
+["Tokoh pelaksana lapangan Serangan Umum 1 Maret adalah?","Suharto","letkol suharto",75],["Tujuan Serangan Umum 1 Maret adalah menunjukkan RI?","Masih ada","masih eksis;masih berdiri",100],["Perjanjian Linggarjati ditandatangani tahun?","1946","",25],["Delegasi Indonesia dalam Perjanjian Linggarjati dipimpin oleh?","Sutan Sjahrir","sjahrir",75],["Delegasi Belanda dalam Perjanjian Linggarjati dipimpin oleh?","Schermerhorn","w. schermerhorn",100],
+["Perjanjian Linggarjati mengakui RI secara de facto atas Jawa, Madura, dan?","Sumatra","sumatera",50],["Perjanjian Renville ditandatangani pada tahun?","1948","",25],["Perjanjian Renville dilakukan di atas kapal?","USS Renville","renville",75],["Garis hasil Perjanjian Renville disebut?","Garis Van Mook","van mook",100],["Perjanjian Roem-Royen terjadi pada tahun?","1949","",50],
+["Delegasi Indonesia dalam Perjanjian Roem-Royen dipimpin oleh?","Mohammad Roem","moh roem",75],["Konferensi Meja Bundar berlangsung di?","Den Haag","the hague",50],["KMB dilaksanakan pada tahun?","1949","",25],["Hasil utama KMB adalah pengakuan kedaulatan kepada?","Republik Indonesia Serikat","RIS",100],["Tanggal penyerahan kedaulatan dari Belanda adalah?","27 Desember 1949","27 desember 1949",100],
+["Pemerintahan Darurat Republik Indonesia disingkat?","PDRI","",50],["PDRI dipimpin oleh?","Sjafruddin Prawiranegara","syafruddin prawiranegara",100],["PDRI dibentuk di daerah?","Bukittinggi","sumatra barat",75],["Perang Puputan Margarana terjadi di Bali pada tahun?","1946","",50],["Pemimpin Puputan Margarana adalah?","I Gusti Ngurah Rai","ngurah rai",100],
+["Pertempuran Margarana terjadi di kabupaten?","Tabanan","",75],["Pasukan Ngurah Rai bernama?","Ciung Wanara","",100],["Peristiwa Westerling terjadi di?","Sulawesi Selatan","sulawesi selatan",75],["Gerakan APRA dipimpin oleh?","Raymond Westerling","westerling",100],["APRA adalah singkatan dari?","Angkatan Perang Ratu Adil","",100],
+["Pemberontakan Andi Azis terjadi di kota?","Makassar","",75],["RMS adalah singkatan dari?","Republik Maluku Selatan","",100],["Tokoh RMS adalah?","Chris Soumokil","soumokil",100],["BFO adalah singkatan dari?","Bijeenkomst voor Federaal Overleg","",150],["UNCI adalah singkatan dari?","United Nations Commission for Indonesia","",150],
+["Komisi Tiga Negara disingkat?","KTN","",50],["Negara anggota KTN yang dipilih Indonesia adalah?","Australia","",50],["Negara anggota KTN yang dipilih Belanda adalah?","Belgia","belgium",50],["Negara ketiga anggota KTN adalah?","Amerika Serikat","amerika;usa",50],["Tokoh Indonesia dalam diplomasi KTN adalah?","Sutan Sjahrir","sjahrir",75],
+["Peristiwa heroik di Surabaya dipicu tewasnya?","Mallaby","brigadir mallaby",75],["Nama lengkap Mallaby adalah?","A.W.S. Mallaby","mallaby",100],["Ultimatum Sekutu di Surabaya dikeluarkan tanggal?","10 November 1945","10 november 1945",75],["Hari Pahlawan diperingati setiap?","10 November","10 november",25],["Pertempuran Medan Area dimulai pada tahun?","1945","",25],
+["Laskar rakyat di Sumatra Utara yang terkenal adalah?","Barisan Pemuda Indonesia","BPI",100],["Pertempuran Lima Hari Semarang melawan tentara?","Jepang","",25],["Tokoh yang gugur dalam Pertempuran Lima Hari Semarang adalah?","dr Kariadi","dokter kariadi",75],["Pertempuran Ambarawa dikenal juga sebagai?","Palagan Ambarawa","",50],["Taktik Sudirman di Ambarawa adalah?","Supit Urang","supit urang",100],
+["Peristiwa Bandung Lautan Api bertujuan agar kota tidak?","Dikuasai Sekutu","dikuasai belanda",75],["Bandung dibakar pada tanggal?","24 Maret 1946","24 maret 1946",75],["Laskar Hizbullah dipimpin oleh?","Zainul Arifin","",100],["Laskar Sabilillah dipimpin oleh?","Kiai Masykur","kyai masykur",100],["Tentara Keamanan Rakyat disingkat?","TKR","",50],
+["TKR kemudian berubah menjadi?","TNI","tentara nasional indonesia",50],["Tanggal lahir TNI adalah?","5 Oktober 1945","5 oktober 1945",75],["Tentara Republik Indonesia disingkat?","TRI","",50],["Markas Besar TNI pada masa gerilya berada di?","Yogyakarta","",50],["Divisi Siliwangi berasal dari wilayah?","Jawa Barat","jabar",50],
+["Hijrah Divisi Siliwangi dilakukan setelah perjanjian?","Renville","perjanjian renville",75],["Long March Siliwangi terjadi dari Jawa Barat menuju?","Jawa Tengah","jateng",75],["Perjanjian Kalijati terkait dengan?","Penyerahan Belanda kepada Jepang","",150],["Tokoh yang menandatangani Perjanjian Roem-Royen dari Belanda adalah?","Van Royen","herman van royen",100],["Perundingan Inter-Indonesia dilakukan antara RI dan?","BFO","",100],
+["Tujuan Perundingan Inter-Indonesia adalah menyatukan sikap menjelang?","KMB","konferensi meja bundar",75],["Negara Indonesia Timur dipimpin oleh?","Tjokorda Gde Raka Soekawati","soekawati",150],["RIS dibubarkan pada tanggal?","17 Agustus 1950","17 agustus 1950",100],["Indonesia kembali menjadi negara?","Kesatuan","NKRI;negara kesatuan republik indonesia",75],["NKRI adalah singkatan dari?","Negara Kesatuan Republik Indonesia","",75],
+["Diplomasi dilakukan Indonesia untuk memperoleh?","Pengakuan kedaulatan","pengakuan internasional",100],["Negara Arab pertama yang mengakui kemerdekaan Indonesia adalah?","Mesir","",75],["Liga Arab mengakui Indonesia pada tahun?","1947","",50],["Konflik Indonesia-Belanda dibawa ke PBB oleh?","India dan Australia","india australia",150],["Resolusi DK PBB meminta penghentian?","Tembak-menembak","pertempuran;konflik",100],
+["Tokoh diplomasi Indonesia di PBB adalah?","Sutan Sjahrir","sjahrir",100],["Panglima Divisi Siliwangi adalah?","A.H. Nasution","ah nasution",100],["Nama lengkap Jenderal Sudirman adalah?","Sudirman","jenderal sudirman",50],["Jenderal Sudirman wafat pada tahun?","1950","",50],["Monumen Palagan Ambarawa berada di?","Ambarawa","",25],
+["Museum 10 November berada di kota?","Surabaya","",25],["Pahlawan nasional dari Bali dalam perang kemerdekaan adalah?","I Gusti Ngurah Rai","ngurah rai",75],["Pahlawan yang memimpin pasukan Hizbullah adalah?","Zainul Arifin","",100],["Bendera Merah Putih pertama kali dikibarkan setelah proklamasi di?","Jakarta","jalan pegangsaan timur 56",75],["Markas PDRI berada di Sumatra?","Barat","sumatra barat",50],
+["Agresi Militer Belanda II dikenal sebagai Operatie?","Kraai","operasi kraai",100],["Kraai berarti?","Gagak","",50],["Agresi Militer Belanda I disebut Operatie?","Product","operasi product",100],["TNI melakukan perang setelah Agresi II dengan strategi?","Gerilya","",50],["Pemerintah RI kembali ke Yogyakarta setelah perjanjian?","Roem-Royen","roem royen",75],
+["Konferensi Meja Bundar menghasilkan pengakuan kedaulatan pada tanggal?","27 Desember 1949","27 desember 1949",100],["Bentuk negara Indonesia setelah KMB adalah?","Republik Indonesia Serikat","RIS",75],["Wilayah Irian Barat belum diserahkan dalam hasil?","KMB","konferensi meja bundar",75],["Perjuangan mempertahankan kemerdekaan dilakukan melalui perjuangan?","Fisik dan diplomasi","diplomasi dan fisik",100],["Makna perjuangan mempertahankan kemerdekaan adalah menjaga?","Kedaulatan Indonesia","kemerdekaan indonesia",100]
+    ];
+
+    const questions=rawQuestions.map((q,i)=>({id:i+1,text:q[0],answer:q[1],alternatives:q[2],points:q[3],solved:false,winner:null,attempts:0}));
+    let status="standby",selected=null,soundOn=true,timerEnabled=false,timeLeft=60,timerId=null,history=[],previousRanks={};
+
+    const $=id=>document.getElementById(id);
+    const escape=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+    function sound(type){
+      if(!soundOn||!window.AudioContext)return;
+      const ctx=new AudioContext(),o=ctx.createOscillator(),g=ctx.createGain();
+      const freq={click:430,wrong:150,correct:680,rank:850,end:240}[type]||400;
+      o.frequency.value=freq; o.type=type==="wrong"?"sawtooth":"sine";g.gain.setValueAtTime(.06,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.25);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.25);
+    }
+    function toast(message){const el=$("toast");el.textContent=message;el.classList.remove("hidden");setTimeout(()=>el.classList.add("hidden"),2600)}
+    function ranks(){return [...groups].sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name))}
+    function renderGrid(){
+      $("question-grid").innerHTML=questions.map(q=>{
+        const g=q.winner&&groups.find(x=>x.id===q.winner);
+        return `<button type="button" class="q-card ${q.solved?"text-white":""}" ${q.solved||status!=="running"?"disabled":""} data-q="${q.id}" style="${g?`background:${g.color};border-color:${g.color};`:''}" aria-label="Soal ${q.id}, ${q.points} poin${q.solved?', selesai':''}">
+          <div class="q-number">${String(q.id).padStart(2,"0")}</div><div class="q-points">${q.points} Poin</div>${q.solved?'<div class="q-done">✓ SELESAI</div>':""}
+        </button>`;
+      }).join("");
+      document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>openQuestion(+b.dataset.q)));
+    }
+    function renderLeaderboard(){
+      const list=ranks();
+      $("leaderboard").innerHTML=list.map((g,i)=>`<div class="leader-row flex items-center gap-3 rounded-2xl border border-[#dcecf4] p-3 ${i===0&&g.score?"lead":""}">
+        <span class="w-5 font-extrabold text-[#42627e]">${i<3?["🥇","🥈","🥉"][i]:i+1}</span><span class="h-4 w-4 rounded-full" style="background:${g.color}"></span>
+        <span class="min-w-0 flex-1 truncate text-xs font-extrabold text-[#071c3a]">${g.short}</span><strong class="title-font text-sm">${g.score}</strong></div>`).join("");
+      $("teacher-ranking").innerHTML=list.map((g,i)=>`<div class="flex items-center justify-between rounded-xl bg-[#edf8ff] px-4 py-3"><span><b>#${i+1}</b> <span class="ml-2 font-bold">${g.name}</span></span><strong>${g.score} poin</strong></div>`).join("");
+      list.forEach((g,i)=>{if(previousRanks[g.id]&&i+1<previousRanks[g.id]){toast(`${g.short} NAIK KE PERINGKAT #${i+1}!`);sound("rank")}previousRanks[g.id]=i+1});
+    }
+    function updateMeta(){
+      const done=questions.filter(q=>q.solved).length,total=groups.reduce((s,g)=>s+g.score,0);
+      $("progress-text").textContent=`${done} / ${questions.length}`;$("progress-bar").style.width=`${done/questions.length*100}%`;$("total-points").textContent=`${total} poin`;
+      $("game-status").textContent=status.toUpperCase();$("control-status").textContent=`Status: ${status.toUpperCase()}`;
+      $("game-status").className=`rounded-full px-3 py-1.5 font-extrabold ${status==="running"?"bg-[#22c55e] text-white":status==="paused"?"bg-[#ffd34e] text-[#071c3a]":"bg-[#ef4444] text-white"}`;
+      const cards=[["STATUS GAME",status.toUpperCase()],["SOAL TERJAWAB",`${done} / ${questions.length}`],["SOAL BELUM TERJAWAB",questions.length-done],["TOTAL POIN",total]];
+      $("dashboard-stats").innerHTML=cards.map(c=>`<div class="rounded-2xl bg-[#edf8ff] p-4"><p class="text-xs font-bold text-[#42627e]">${c[0]}</p><p class="title-font mt-2 text-xl font-bold text-[#071c3a]">${c[1]}</p></div>`).join("");
+      $("statistics").innerHTML=[
+        ["TOTAL PERCOBAAN",questions.reduce((s,q)=>s+q.attempts,0)],
+        ["SOAL PALING BANYAK DICOBA",questions.reduce((a,b)=>a.attempts>b.attempts?a:b).id],
+        ["SOAL PALING SULIT",questions.filter(q=>!q.solved).sort((a,b)=>b.attempts-a.attempts)[0]?.id||"—"],
+        ["KELOMPOK BENAR TERBANYAK",ranks().sort((a,b)=>b.solved-a.solved)[0].short]
+      ].map(c=>`<div class="rounded-2xl border border-[#dcecf4] p-5"><p class="text-xs font-bold text-[#42627e]">${c[0]}</p><p class="mt-2 text-xl font-extrabold text-[#071c3a]">${c[1]}</p></div>`).join("");
+    }
+    function renderBank(){
+      $("bank-list").innerHTML=questions.map(q=>`<tr class="bank-row"><td class="p-3 font-bold">${q.id}</td><td class="p-3"><textarea id="qt-${q.id}" class="w-56 rounded border p-2">${escape(q.text)}</textarea></td><td class="p-3"><input id="qa-${q.id}" class="mb-1 w-40 rounded border p-2" value="${escape(q.answer)}"><input id="qal-${q.id}" class="w-40 rounded border p-2 text-xs" value="${escape(q.alternatives)}" placeholder="Alternatif; jawaban"></td><td class="p-3"><input id="qp-${q.id}" type="number" min="1" class="w-20 rounded border p-2" value="${q.points}"></td><td class="p-3 font-bold ${q.solved?"text-[#22c55e]":"text-[#147bb5]"}">${q.solved?"Selesai":"Aktif"}</td><td class="p-3"><button type="button" class="save-question rounded-lg bg-[#071c3a] px-3 py-2 text-xs font-bold text-white" data-save="${q.id}">Simpan</button></td></tr>`).join("");
+      document.querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click",()=>{
+        const q=questions[+b.dataset.save-1];q.text=$(`qt-${q.id}`).value.trim()||q.text;q.answer=$(`qa-${q.id}`).value.trim()||q.answer;q.alternatives=$(`qal-${q.id}`).value.trim();q.points=Math.max(1,+$(`qp-${q.id}`).value||q.points);renderGrid();updateMeta();toast(`Soal #${q.id} tersimpan`);
+      }));
+    }
+    function openQuestion(id){selected=questions[id-1];$("modal-kicker").textContent=`SOAL #${String(id).padStart(2,"0")}`;$("modal-points").textContent=`${selected.points} POIN`;$("modal-question").textContent=selected.text;$("answer-input").value="";$("attempt-note").textContent="";$("question-modal").classList.remove("hidden");$("answer-input").focus();sound("click")}
+    function normalize(v){return v.toLowerCase().trim().replace(/\s+/g," ").replace(/₂/g,"2").replace(/₃/g,"3").replace(/₄/g,"4")}
+    function submitAnswer(e){
+      e.preventDefault();if(!selected)return;const value=$("answer-input").value.trim();if(!value)return;
+      selected.attempts++;const accepted=[selected.answer,...selected.alternatives.split(";")].filter(Boolean).map(normalize);
+      if(!accepted.includes(normalize(value))){$("attempt-note").textContent="❌ JAWABAN SALAH! Coba lagi.";sound("wrong");updateMeta();return}
+      $("question-modal").classList.add("hidden");$("result-icon").textContent="✅";$("result-title").textContent="JAWABAN BENAR!";$("result-message").textContent=`+${selected.points} POIN — Tentukan kelompok pemenang.`;$("team-picker").classList.remove("hidden");$("result-close").classList.add("hidden");
+      $("team-buttons").innerHTML=groups.map(g=>`<button type="button" data-team="${g.id}" class="rounded-2xl px-3 py-4 text-xs font-extrabold text-white shadow transition hover:scale-105" style="background:${g.color}">${g.short}</button>`).join("");
+      document.querySelectorAll("[data-team]").forEach(b=>b.addEventListener("click",()=>award(b.dataset.team,value)));$("result-modal").classList.remove("hidden");sound("correct");
+    }
+    function award(team,value){
+      const g=groups.find(x=>x.id===team);selected.solved=true;selected.winner=team;g.score+=selected.points;g.solved++;
+      history.push({time:new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}),question:selected.id,group:g.short,answer:value,result:"Benar",points:selected.points});
+      $("result-modal").classList.add("hidden");renderGrid();renderLeaderboard();updateMeta();toast(`+${selected.points} POIN UNTUK ${g.short}!`);selected=null;
+    }
+    function startTimer(){clearInterval(timerId);if(!timerEnabled)return;timeLeft=60;$("timer-box").classList.remove("hidden");timerId=setInterval(()=>{timeLeft--;const m=String(Math.floor(timeLeft/60)).padStart(2,"0"),s=String(timeLeft%60).padStart(2,"0");$("timer-box").textContent=`${m}:${s}`;if(timeLeft<=0){clearInterval(timerId);if(selected){$("question-modal").classList.add("hidden");toast("WAKTU HABIS — PILIH SOAL LAIN");selected=null}}},1000)}
+    function endGame(){status="ended";clearInterval(timerId);$("end-confirm").classList.add("hidden");updateMeta();renderGrid();const list=ranks(),champ=list[0];$("champion-card").innerHTML=`<div class="text-4xl">🏆</div><p class="mt-2 font-bold text-[#ffd34e]">CONGRATULATIONS!</p><h3 class="mt-2 text-3xl font-extrabold">${champ.name}</h3><p class="mt-2 title-font text-lg">${champ.score} POINTS</p><p class="mt-1 text-sm font-bold text-[#b8ecff]">CHEMISTRY CHAMPION</p>`;$("final-leaderboard").innerHTML=list.map((g,i)=>`<div class="flex items-center justify-between rounded-xl p-3 font-bold ${i===0?"bg-[#fff4c8]":"bg-[#edf8ff]"}"><span>${["🥇","🥈","🥉"][i]||`#${i+1}`} ${g.name}</span><span>${g.score} POIN</span></div>`).join("");$("game-over").classList.remove("hidden");sound("end");confetti()}
+    function confetti(){["#ef4444","#facc15","#22c55e","#32c8ff","#ec4899","#7c3aed"].forEach((c,i)=>{for(let j=0;j<12;j++){const d=document.createElement("i");d.className="confetti";d.style.left=Math.random()*100+"%";d.style.background=c;d.style.setProperty("--drift",(Math.random()-.5)*220+"px");d.style.animationDelay=(Math.random()*.8)+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}})}
+    function exportCSV(){
+      const rows=[["RANKING","KELOMPOK","WARNA","TOTAL POIN","SOAL TERJAWAB"],...ranks().map((g,i)=>[i+1,g.short,g.short,g.score,g.solved]),[],["WAKTU","NO SOAL","KELOMPOK","JAWABAN","HASIL","POIN"],...history.map(h=>[h.time,h.question,h.group,h.answer,h.result,h.points])];
+      const csv="\uFEFF"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\r\n");
+      const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));a.download="chemistry-of-champion-hasil.csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},100);toast("CSV BERHASIL DIUNDUH");
+    }
+    $("answer-form").addEventListener("submit",submitAnswer);$("question-close").onclick=()=>{$("question-modal").classList.add("hidden");selected=null};$("result-close").onclick=()=>{$("result-modal").classList.add("hidden")};
+    $("teacher-open").onclick=()=>{$("teacher-login").classList.remove("hidden");$("teacher-password").focus()};$("teacher-cancel").onclick=()=>{$("teacher-login").classList.add("hidden")};
+    $("teacher-form").addEventListener("submit",e=>{e.preventDefault();if($("teacher-password").value==="GuruKimiaOk"){$("teacher-login").classList.add("hidden");$("teacher-panel").classList.remove("hidden");$("teacher-error").textContent="";renderBank();updateMeta();sound("correct")}else{$("teacher-error").textContent="✕ Password salah";sound("wrong")}});
+    $("teacher-panel-close").onclick=()=>$("teacher-panel").classList.add("hidden");
+    document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tab-content").forEach(x=>x.classList.add("hidden"));b.classList.add("active");$(`tab-${b.dataset.tab}`).classList.remove("hidden");if(b.dataset.tab==="bank")renderBank();updateMeta()});
+    $("start-game").onclick=()=>{status="running";startTimer();renderGrid();updateMeta();toast("GAME DIMULAI!");sound("correct")};$("pause-game").onclick=()=>{if(status==="running"){status="paused";clearInterval(timerId);renderGrid();updateMeta();toast("GAME DIJEDA")}};$("resume-game").onclick=()=>{if(status==="paused"){status="running";startTimer();renderGrid();updateMeta();toast("GAME DILANJUTKAN")}};$("end-game").onclick=()=>$("end-confirm").classList.remove("hidden");$("end-cancel").onclick=()=>$("end-confirm").classList.add("hidden");$("end-confirm-button").onclick=endGame;
+    $("timer-toggle").onchange=e=>{timerEnabled=e.target.checked;if(!timerEnabled){clearInterval(timerId);$("timer-box").classList.add("hidden")}else if(status==="running")startTimer()};
+    $("export-results").onclick=exportCSV;$("final-export").onclick=exportCSV;$("sound-button").onclick=()=>{soundOn=!soundOn;$("sound-button").innerHTML=soundOn?'<i data-lucide="volume-2" class="h-4 w-4"></i>':'<i data-lucide="volume-x" class="h-4 w-4"></i>';lucide.createIcons()};
+    renderGrid();renderLeaderboard();updateMeta();lucide.createIcons();
+  </script>
+ </body>
+</html>
